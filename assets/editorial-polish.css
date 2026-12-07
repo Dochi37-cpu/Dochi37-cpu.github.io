@@ -187,6 +187,7 @@ h1, h2, h3 { text-wrap: balance; font-weight: 700; }
 .trajectory-step p { font-size: 13px; }
 .researcher-card { display: flex; flex-direction: column; padding: 24px; }
 .researcher-card h3 { font-size: 23px; }
+.researcher-card .co-supervision { font-size: .7em; font-weight: 400; }
 .researcher-card > strong { font-size: 17px; line-height: 1.55; }
 .researcher-card > p { margin: 16px 0 24px; }
 .researcher-card .interface-line { margin-top: auto; }
