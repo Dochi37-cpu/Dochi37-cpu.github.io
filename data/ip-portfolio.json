@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_on": "2026-10-27",
+  "checked_on": "2026-12-11",
   "scope": "Public grant/publication history; not a statement of current enforceability or P2E ownership.",
   "records": [
     {
@@ -130,16 +130,14 @@
       "parent": 8,
       "jurisdiction": "US",
       "application": "18/699,839",
-      "publication": "US20250113656A1",
-      "aliases": [],
-      "stage": "allowed",
-      "event_date": "2025-04-03",
-      "publication_url": "https://patents.google.com/patent/US20250113656A1/en",
-      "evidence_url": "https://patents.google.com/patent/US20250113656A1/en",
-      "allowance": {
-        "date": "2026-07-24",
-        "basis": "existing_public_site"
-      }
+      "publication": "US12826965B2",
+      "aliases": [
+        "US20250113656A1"
+      ],
+      "stage": "granted",
+      "event_date": "2026-12-08",
+      "publication_url": "https://patents.justia.com/patent/12826965",
+      "evidence_url": "https://patents.justia.com/patent/12826965"
     },
     {
       "parent": 8,

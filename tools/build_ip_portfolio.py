@@ -160,9 +160,12 @@ def render(source, data):
         rendered_rows.append(f'<tr role="row" id="{row_anchor}" class="anchor-target">' + ''.join(cells) + '</tr>')
     grants = sum(x['stage'] == 'granted' for x in data['records'])
     other = sum(x['stage'] in ('published','allowed') for x in data['records'])
+    has_allowance = any(x['stage'] == 'allowed' for x in data['records'])
     pct = sum(x['stage'] == 'pct_published' for x in data['records'])
     metrics = [(sum(s=='granted' for s in domestic_stages.values()),'국내 등록','KR grants'), (sum(s=='published' for s in domestic_stages.values()),'국내 공개','KR publications'),
-               (grants,'해외 등록','International grants'), (other,'해외 공개 또는 등록결정','International publications / allowance'),
+               (grants,'해외 등록','International grants'),
+               (other,'해외 공개 또는 등록결정' if has_allowance else '해외 공개',
+                'International publications / allowance' if has_allowance else 'International publications'),
                (pct,'PCT 국제공개','PCT publications')]
     metric_html = ''.join(f'<div class="ip-metric"><strong>{n}</strong><span>{bilingual(ko,en)}</span></div>' for n,ko,en in metrics)
     cards = []
@@ -181,7 +184,7 @@ def render(source, data):
     <p>{bilingual('정한솔 선임연구원이 이전 연구와 공동연구에서 발명자로 참여한 특허입니다. 국내 특허를 기준으로 해외 공보를 함께 모았습니다.','Patents naming Han Sol Jung as an inventor in prior and collaborative research. Korean records are paired with their corresponding international publications.')}</p>
     <div class="page-nav"><a href="#families">{bilingual('기술 분야별 특허','Technology areas')}</a><a href="#registry">{bilingual('특허 전체 목록','Full patent list')}</a></div>
     <div class="ip-metrics">{metric_html}</div>
-    <p class="ip-count-note">{bilingual('국가나 지역별로 같은 출원은 한 번만 셉니다. PCT 국제공개는 해외 등록에 포함하지 않습니다.','Each application is counted once per jurisdiction. PCT publications are counted separately from overseas grants.')} {bilingual('해외 기록 확인일: ', 'International records checked: ')}<time datetime="{data['checked_on']}">{data['checked_on']}</time></p>
+    <p class="ip-count-note">{bilingual('국가나 지역별로 같은 출원은 한 번만 셉니다. PCT 국제공개는 해외 등록에 포함하지 않습니다.','Each application is counted once per jurisdiction. PCT publications are counted separately from overseas grants.')} {bilingual('해외 기록 최종 갱신: ', 'Latest international-record update: ')}<time datetime="{data['checked_on']}">{data['checked_on']}</time></p>
   </div></section>
   <section class="section alt anchor-target" id="families"><div class="shell">
     <div class="section-head"><div><h2>{bilingual('기술 분야별 특허','Patents by technology area')}</h2></div></div>
