@@ -187,20 +187,14 @@ h1, h2, h3 { text-wrap: balance; font-weight: 700; }
 .trajectory-step p { font-size: 13px; }
 .researcher-card { display: flex; flex-direction: column; padding: 24px; }
 .researcher-card h3 { font-size: 23px; }
-.researcher-card .co-supervision { font-size: .7em; font-weight: 400; }
-.researcher-card .member-facts {
-  display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
-  gap: 4px 12px;
-  margin: 12px 0 18px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--line);
-  font-size: 14px;
-  line-height: 1.55;
+.alumni-card .co-supervision { display: inline-block; font-size: .7em; font-weight: 400; }
+.alumni-card { min-width: 0; }
+.alumni-card .alumni-next { margin-top: 16px; font-size: var(--text-card); line-height: 1.65; }
+.alumni-card .alumni-next b { color: var(--green-700); }
+@media (min-width: 701px) {
+  .alumni-card { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
 }
-.researcher-card .member-facts dt { color: var(--green-700); font-weight: 650; }
-.researcher-card .member-facts dd { margin: 0; }
-.researcher-card > strong { font-size: 17px; line-height: 1.55; }
+.alumni-card > strong, .researcher-card > strong { font-size: 17px; line-height: 1.55; }
 .researcher-card > p { margin: 16px 0 24px; }
 .researcher-card .interface-line { margin-top: auto; }
 .interface-line { font-size: 13px; line-height: 1.7; border-radius: 0 6px 6px 0; }
